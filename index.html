@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilou Florist — Always Better With Flowers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="logo">Nilou</a>
+  <nav>
+    <a href="#florist"><i>01</i> Florist</a>
+    <a href="#lookbook"><i>02</i> Lookbook</a>
+    <a href="#season"><i>✿</i> In season</a>
+    <a href="#process"><i>03</i> Process</a>
+    <a href="#brief" class="btn btn-small">Commission a piece</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-top">
+    <p class="kicker">Holiday Edition · 2026</p>
+    <p class="kicker right">Handmade in North Vancouver</p>
+  </div>
+  <h1 class="wordmark reveal">Nilou</h1>
+  <div class="hero-body">
+    <div class="hero-copy reveal">
+      <p class="hero-line"><em>Flowers designed around<br>the person you love.</em></p>
+      <p class="lead">Tell Azadeh who the gift is for. She turns their story into a one-of-a-kind piece, made entirely by hand.</p>
+      <div class="actions">
+        <button class="btn" data-brief-occasion="Holidays">Start a holiday commission</button>
+        <a href="#process" class="text-link">See how she does it →</a>
+      </div>
+    </div>
+    <figure class="hero-main reveal">
+      <img src="images/pink-rose-tiered-vase.jpg" alt="Two tiers of pink roses suspended inside a tall glass vase">
+      <figcaption>Pink Rose Tiered Vase, designed by Azadeh</figcaption>
+    </figure>
+    <figure class="hero-float reveal">
+      <img src="images/echeveria-christmas-cactus.jpg" alt="Echeveria with a blooming Christmas cactus">
+    </figure>
+  </div>
+  <ol class="index">
+    <li><a href="#florist"><span>01</span>Meet the Florist</a></li>
+    <li><a href="#lookbook"><span>02</span>The Lookbook</a></li>
+    <li><a href="#process"><span>03</span>From Story to Flowers</a></li>
+    <li><a href="#brief"><span>04</span>Commission a Piece</a></li>
+  </ol>
+</section>
+
+<!-- 01 FLORIST -->
+<section class="florist" id="florist">
+  <header class="sec-head reveal"><span class="num">01</span><span class="rule"></span><span class="label">Meet the Florist</span></header>
+  <div class="florist-grid">
+    <figure class="florist-photo reveal"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist, arranging flowers"></figure>
+    <div class="florist-copy">
+      <blockquote class="reveal">"When I'm making flowers, I go into a <em>different world.</em>"</blockquote>
+      <p class="attrib reveal">— Azadeh, founder of Nilou Florist</p>
+      <p class="body reveal">Nilou began the way many good things do: with a mother, a name and a love of flowers. Azadeh named her studio after her daughter, so every piece carries a little bit of family.</p>
+      <p class="body reveal">There's no storefront and no assembly line. Azadeh does everything herself, from the first conversation to the final delivery. She listens to who the gift is for, chooses each bloom by hand, and builds a piece that has never been made before.</p>
+      <p class="pull reveal">"Attention to detail and an obsession with quality is my forte."</p>
+    </div>
+    <figure class="florist-detail reveal"><img src="images/grand-orchid-bowl.jpg" alt="Grand orchid bowl"></figure>
+  </div>
+
+  <ol class="journey reveal">
+    <li><span class="yr">2019</span><strong>The first arrangements</strong><p>Azadeh starts sharing her designs on Instagram, taking orders by phone in North Vancouver.</p></li>
+    <li><span class="yr">2023</span><strong>"Nilou Florist has come back"</strong><p>After a pause, she returns with living gardens, orchids and her signature miniature worlds.</p></li>
+    <li><span class="yr">Today</span><strong>One designer, every piece</strong><p>Custom commissions for North and West Vancouver, each one made by hand.</p></li>
+  </ol>
+
+  <div class="promises">
+    <div class="reveal"><span class="big">01</span><h3>Made by one pair of hands</h3><p>The person you talk to is the person who designs, builds and delivers your gift.</p></div>
+    <div class="reveal"><span class="big">02</span><h3>Never the same twice</h3><p>Every piece is designed around one person and one moment, so no two are alike.</p></div>
+    <div class="reveal"><span class="big">03</span><h3>You see it first</h3><p>You get a photo of the finished piece before it reaches them, even if you can't be there.</p></div>
+  </div>
+</section>
+
+<!-- IN SEASON -->
+<section class="season" id="season">
+  <div class="season-head reveal">
+    <div><p class="label">In season now · <span id="season-name"></span></p>
+    <h2>This season's <em>picks</em></h2></div>
+    <p id="season-line"></p>
+  </div>
+  <div class="season-grid reveal" id="season-grid"></div>
+</section>
+
+<!-- 02 LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <header class="sec-head reveal"><span class="num">02</span><span class="rule"></span><span class="label">The Lookbook</span></header>
+  <div class="lb-intro reveal">
+    <h2>Past work,<br><em>made for real people.</em></h2>
+    <p>Get to know her style. Hover or tap a piece to see what went into it, then use it as inspiration for your own.</p>
+  </div>
+  <div class="lb-controls reveal">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="cactus">Cactus</button>
+      <button class="tab" data-cat="mini">Miniature Living Gardens</button>
+      <button class="tab" data-cat="orchid">Orchids</button>
+      <button class="tab" data-cat="bouquet">Bouquets &amp; Centrepieces</button>
+      <button class="tab" data-cat="occasion">Occasions</button>
+    </div>
+    <div class="slider-wrap">
+      <label for="price">Budget <strong id="price-out">Any</strong></label>
+      <input type="range" id="price" min="40" max="270" step="10" value="270">
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more-wrap"><button class="btn btn-ghost" id="more">Show more pieces</button></div>
+  <p class="empty" id="empty" hidden>Nothing in this budget yet. Azadeh can design something new. <a href="#brief">Start a commission</a>.</p>
+</section>
+
+<!-- 03 PROCESS (wow) -->
+<section class="process" id="process">
+  <header class="sec-head light reveal"><span class="num">03</span><span class="rule"></span><span class="label">From Story to Flowers</span></header>
+  <div class="process-intro reveal">
+    <h2>How a story<br><em>becomes an arrangement.</em></h2>
+    <p>See what the customer told Azadeh, then what she made. Drag to compare, and tap the numbers to see her choices.</p>
+    <p class="note">Example commission. Replace with a real story from Azadeh.</p>
+  </div>
+
+  <div class="compare reveal" id="compare">
+    <div class="compare-after">
+      <img src="images/lovely-amy.jpg" alt="Finished piece: pink roses and chocolates in a round wicker basket">
+      <button class="hotspot" style="left:66%;top:20%" data-n="1" aria-label="Flowers"><span>1</span></button>
+      <button class="hotspot" style="left:86%;top:47%" data-n="2" aria-label="Colour"><span>2</span></button>
+      <button class="hotspot" style="left:62%;top:91%" data-n="3" aria-label="Container"><span>3</span></button>
+      <button class="hotspot" style="left:72%;top:62%" data-n="4" aria-label="Personal touch"><span>4</span></button>
+      <span class="compare-tag right">The finished piece</span>
+    </div>
+    <div class="compare-before" id="before">
+      <div class="brief-card">
+        <span class="compare-tag">The story</span>
+        <p class="story">"It's my mom's birthday. She loves pink, has a sweet tooth, and keeps a cozy, rustic home."</p>
+        <div class="swatches"><i style="background:#e8a6b4"></i><i style="background:#f6dfe3"></i><i style="background:#c9a25a"></i><i style="background:#b08a5b"></i></div>
+        <div class="keywords"><span>pink</span><span>sweet</span><span>cozy</span><span>rustic</span><span>mom</span></div>
+      </div>
+    </div>
+    <div class="compare-handle" id="handle"><span>⟷</span></div>
+    <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Compare the story and the finished piece">
+  </div>
+
+  <ol class="interpret reveal">
+    <li data-n="1"><span class="n">1</span><div><strong>Flowers</strong><p>Soft pink roses and baby's breath, for warmth</p></div></li>
+    <li data-n="2"><span class="n">2</span><div><strong>Colour</strong><p>Blush and gold, matching the chocolates</p></div></li>
+    <li data-n="3"><span class="n">3</span><div><strong>Container</strong><p>A round wicker basket to suit a rustic home</p></div></li>
+    <li data-n="4"><span class="n">4</span><div><strong>Personal touch</strong><p>Chocolates tucked between the blooms, for her sweet tooth</p></div></li>
+  </ol>
+</section>
+
+<!-- WHAT TO EXPECT -->
+<section class="how" id="how">
+  <header class="sec-head reveal"><span class="num">—</span><span class="rule"></span><span class="label">What to expect</span></header>
+  <div class="how-grid">
+    <div class="how-item reveal"><span class="big">i.</span><h3>Seasonal flowers</h3><p>Azadeh uses the freshest blooms available that week, so your piece keeps the spirit of the lookbook but is always new.</p></div>
+    <div class="how-item reveal"><span class="big">ii.</span><h3>Her creative call</h3><p>You share the story. She chooses the flowers, colours and container to fit the person.</p></div>
+    <div class="how-item reveal"><span class="big">iii.</span><h3>Your budget</h3><p>Every piece is designed to fit the budget you choose. Most are between $60 and $250.</p></div>
+    <div class="how-item reveal"><span class="big">iv.</span><h3>Delivery</h3><p>Delivery in North and West Vancouver, or pickup. Please order 2–3 days ahead.</p></div>
+  </div>
+</section>
+
+<!-- 04 BRIEF -->
+<section class="brief" id="brief">
+  <header class="sec-head light reveal"><span class="num">04</span><span class="rule"></span><span class="label">Commission a Piece</span></header>
+  <div class="brief-layout">
+    <div class="brief-side reveal">
+      <h2>Tell her<br><em>about them.</em></h2>
+      <p>Four short steps. You share the story, and Azadeh takes care of the design. You'll see a photo of the finished piece before it's delivered.</p>
+      <div class="preview" aria-live="polite">
+        <p class="label">Your commission so far</p>
+        <div class="pv-card">
+          <img id="pv-img" alt="">
+          <div class="pv-body">
+            <p class="pv-inspo" id="pv-inspo"></p>
+            <h3 id="pv-occ">Occasion</h3>
+            <p id="pv-for"></p>
+            <p><span id="pv-budget"></span> · <span id="pv-col"></span></p>
+            <p id="pv-date"></p>
+            <p class="pv-msg" id="pv-msg"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="brief-box reveal">
+      <ol class="stepper" id="stepper">
+        <li class="active">Occasion</li><li>Recipient</li><li>Delivery</li><li>Review</li>
+      </ol>
+
+      <form id="brief-form" novalidate>
+        <fieldset class="step active" data-step="0">
+          <div id="inspo" class="inspo" hidden>
+            <img id="inspo-img" alt="">
+            <div><p class="small-label">Inspired by</p><p id="inspo-name"></p></div>
+            <button type="button" class="link" id="inspo-clear">Remove</button>
+          </div>
+          <p class="q">What's the occasion?</p>
+          <div class="choice">
+            <label><input type="radio" name="occasion" value="Birthday"><span>Birthday</span></label>
+            <label><input type="radio" name="occasion" value="Holidays"><span>Holidays</span></label>
+            <label><input type="radio" name="occasion" value="Valentine's"><span>Valentine's</span></label>
+            <label><input type="radio" name="occasion" value="Easter"><span>Easter</span></label>
+            <label><input type="radio" name="occasion" value="Mother's Day"><span>Mother's Day</span></label>
+            <label><input type="radio" name="occasion" value="Housewarming"><span>Housewarming</span></label>
+            <label><input type="radio" name="occasion" value="Thank You"><span>Thank You</span></label>
+            <label><input type="radio" name="occasion" value="Just Because"><span>Just Because</span></label>
+          </div>
+          <p class="q">Your budget: <strong id="budget-out">$100</strong></p>
+          <input type="range" name="budget" id="budget" min="60" max="300" step="10" value="100">
+          <div class="slider-scale"><span>$60</span><span>$300</span></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="1">
+          <div class="row2">
+            <label class="field">Recipient's name<input name="rname" placeholder="e.g. Mina"></label>
+            <label class="field">Your relationship<input name="relation" placeholder="e.g. my mother"></label>
+          </div>
+          <p class="q">Colours they love</p>
+          <div class="choice">
+            <label><input type="checkbox" name="colours" value="Pinks"><span>Pinks</span></label>
+            <label><input type="checkbox" name="colours" value="Whites"><span>Whites</span></label>
+            <label><input type="checkbox" name="colours" value="Reds"><span>Reds</span></label>
+            <label><input type="checkbox" name="colours" value="Purples"><span>Purples</span></label>
+            <label><input type="checkbox" name="colours" value="Greens"><span>Greens</span></label>
+            <label><input type="checkbox" name="colours" value="Surprise me"><span>Surprise me</span></label>
+          </div>
+          <label class="field">Tell Azadeh about them
+            <textarea name="about" rows="3" placeholder="Their personality, style, home, a favourite flower, anything that matters…"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <p class="q">Delivery or pickup?</p>
+          <div class="choice">
+            <label><input type="radio" name="method" value="Delivery" checked><span>Delivery</span></label>
+            <label><input type="radio" name="method" value="Pickup"><span>Pickup in North Vancouver</span></label>
+          </div>
+          <div class="row2">
+            <label class="field">Date needed<input type="date" name="date" id="date"></label>
+            <label class="field">Recipient's phone<input name="rphone" placeholder="(604) 555-0123"></label>
+          </div>
+          <label class="field" id="address-field">Delivery address<input name="address" placeholder="Street, city"></label>
+          <label class="field">Gift message card <span class="opt">(optional)</span>
+            <textarea name="message" rows="2" placeholder="Happy birthday, Mom! Love you always."></textarea>
+          </label>
+          <div class="row2">
+            <label class="field">Your name<input name="yname"></label>
+            <label class="field">Your email or phone<input name="ycontact"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <div class="review" id="review"></div>
+          <p class="fine">Azadeh will confirm your request and price within 24 hours. You'll receive a photo of your finished piece before it's delivered.</p>
+        </fieldset>
+
+        <p class="error" id="error" hidden></p>
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <button type="button" class="btn" id="next">Next</button>
+        </div>
+      </form>
+
+      <div class="confirm" id="confirm" hidden>
+        <div class="check">✓</div>
+        <h2>Request sent.</h2>
+        <p>Thank you. Azadeh has your story and will be in touch soon.</p>
+        <ol class="timeline">
+          <li class="done"><strong>Request received</strong><span>Just now</span></li>
+          <li><strong>Azadeh confirms details and price</strong><span>Within 24 hours</span></li>
+          <li><strong>A photo of your finished piece</strong><span>See how she interpreted your story</span></li>
+          <li><strong>Delivered to them</strong><span>You'll be notified when it arrives</span></li>
+        </ol>
+        <button class="btn btn-ghost" id="restart">Start another commission</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="insta-head reveal">
+    <p class="label">Follow along</p>
+    <h2>Fresh from the studio, <em>@nilouflorist</em></h2>
+  </div>
+  <a class="insta-strip reveal" href="https://www.instagram.com/nilouflorist/" target="_blank" rel="noopener" aria-label="Nilou Florist on Instagram">
+    <img src="images/bunny-ear-cactus-garden.jpg" alt=""><img src="images/white-orchid-globe.jpg" alt=""><img src="images/red-rose-shell.jpg" alt=""><img src="images/golden-orchid-bird-garden.jpg" alt=""><img src="images/blue-hydrangea-celebration.jpg" alt=""><img src="images/spring-hen-garden.jpg" alt="">
+  </a>
+  <p class="contact reveal">Prefer to talk? Call or text Azadeh at <a href="tel:+17788918482">778-891-8482</a> · <a href="mailto:nilouflorist@yahoo.com">nilouflorist@yahoo.com</a></p>
+</section>
+
+<footer>
+  <p class="foot-mark">Nilou</p>
+  <p>Always better with flowers · Handmade in North Vancouver, BC · <a href="https://www.instagram.com/nilouflorist/" target="_blank" rel="noopener">@nilouflorist</a></p>
+  <p class="small">IAT 333 Group 5 · Student concept prototype</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <img id="m-img" alt="">
+    <div class="modal-info">
+      <p class="label" id="m-cat"></p>
+      <h3 id="m-name"></h3>
+      <p class="price" id="m-price"></p>
+      <p id="m-desc"></p>
+      <p class="small-label">What went into it</p>
+      <ul class="m-list" id="m-list"></ul>
+      <button class="btn" id="m-inspo">Use as inspiration</button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
