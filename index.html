@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nilou Florist (Version 3)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style-v3.css">
 </head>
 <body>
 
-<!-- Green bar + sage wave -->
 <header class="bar">
   <a href="#top" class="bar-logo">Nilou Florist</a>
   <nav>
     <a href="#creations">Creations</a>
     <a href="#categories">Categories</a>
-    <a href="#seasonal">Seasonal</a>
+    <a href="#anatomy">Anatomy</a>
     <a href="#azadeh">Meet Azadeh</a>
     <a href="#vision" class="bar-cta">Order</a>
   </nav>
@@ -29,47 +28,68 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <img class="hero-img" src="images/hero.jpg" alt="A wall planter overflowing with grasses, succulents and dried blooms">
-  <div class="hero-text">
+  <div class="hero-text reveal">
+    <p class="tag">Handmade in North Vancouver</p>
     <h1>Nilou<br>Florist</h1>
-    <p>Always better with flowers.</p>
+    <p class="hero-line">Always better with flowers.</p>
     <a href="#creations" class="btn">Explore her creations ↓</a>
   </div>
 </section>
 
 <!-- CREATIONS: 3D globe -->
 <section class="creations" id="creations">
-  <div class="sec-title">
-    <h2>Creations</h2>
-    <p class="hint">Drag to spin · tap a photo to look closer</p>
+  <div class="sec-title reveal">
+    <p class="tag">01 — Creations</p>
+    <h2>A world of her work</h2>
+    <p class="hint">Drag in any direction to spin 360° · tap a photo to look closer</p>
   </div>
-  <div class="globe-stage" id="stage">
+  <div class="globe-stage reveal" id="stage">
+    <div class="globe-glow"></div>
     <div class="globe" id="globe"></div>
+    <div class="globe-shadow"></div>
   </div>
 </section>
 
 <!-- EXPLORE CATEGORIES -->
 <section class="categories" id="categories">
-  <div class="cat-head">
-    <h2>Explore<br>categories</h2>
-    <p>Four ways into Azadeh's work. Tap a category to open it.</p>
+  <div class="cat-head reveal">
+    <p class="tag">02 — Explore categories</p>
+    <h2>Four ways into<br><em>her garden</em></h2>
   </div>
-  <div class="cat-collage" id="cat-collage"></div>
-  <svg class="swirl" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 180 C120 60 260 40 400 120" fill="none" stroke="#9cc3a0" stroke-width="26" stroke-linecap="round"/><path d="M0 180 C120 60 260 40 400 120" fill="none" stroke="#2f4a3a" stroke-width="3"/></svg>
+  <div id="spreads"></div>
+</section>
+
+<!-- ANATOMY: hover breakdown -->
+<section class="anatomy" id="anatomy">
+  <div class="sec-title reveal">
+    <p class="tag">03 — Anatomy of an arrangement</p>
+    <h2>Every piece, <em>broken down</em></h2>
+    <p class="hint">Hover or tap the dots to see what Azadeh chose and why</p>
+  </div>
+  <div class="ana reveal">
+    <button class="ana-arrow" id="ana-prev" aria-label="Previous arrangement">‹</button>
+    <div class="ana-stage" id="ana-stage"></div>
+    <button class="ana-arrow" id="ana-next" aria-label="Next arrangement">›</button>
+  </div>
+  <div class="ana-foot reveal">
+    <p class="ana-name" id="ana-name"></p>
+    <div class="ana-dots" id="ana-dots"></div>
+  </div>
 </section>
 
 <!-- SEASONAL -->
 <section class="seasonal" id="seasonal">
-  <div class="seasonal-head">
-    <h2>Seasonal</h2>
+  <div class="seasonal-head reveal">
+    <div><p class="tag">04 — Seasonal</p><h2>This season's <em>picks</em></h2></div>
     <p><span id="season-name"></span> · <span id="season-line"></span></p>
   </div>
-  <div class="season-grid" id="season-grid"></div>
+  <div class="season-grid reveal" id="season-grid"></div>
 </section>
 
 <!-- GET TO KNOW ME -->
 <section class="azadeh" id="azadeh">
-  <figure class="az-photo"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist, arranging flowers"></figure>
-  <div class="az-text">
+  <figure class="az-photo reveal from-left"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist, arranging flowers"></figure>
+  <div class="az-text reveal from-right">
     <p class="tag">Get to know me</p>
     <h2>Hi, I am Azadeh</h2>
     <blockquote>"When I'm making flowers, I go into a different world."</blockquote>
@@ -80,9 +100,9 @@
 
 <!-- TRUST MY VISION: brief -->
 <section class="vision" id="vision">
-  <div class="vision-side">
+  <div class="vision-side reveal">
     <p class="tag">Trust my vision</p>
-    <h2>Tell me about them.<br>I'll take care of the design.</h2>
+    <h2>Tell me about them.<br><em>I'll take care of the design.</em></h2>
     <ol class="vision-steps">
       <li><b>01</b> Share the occasion, budget and a little about them.</li>
       <li><b>02</b> I confirm the details and price within 24 hours.</li>
@@ -91,7 +111,7 @@
     <p class="small">I use the freshest seasonal blooms, so every piece is new. Most pieces are $60–$250. Delivery in North and West Vancouver, or pickup.</p>
   </div>
 
-  <div class="brief-card">
+  <div class="brief-card reveal">
     <ol class="stepper" id="stepper">
       <li class="active">Occasion</li><li>Recipient</li><li>Delivery</li><li>Review</li>
     </ol>
@@ -183,10 +203,10 @@
   </div>
 </section>
 
-<!-- BROWSE LIST: each row opens a category -->
+<!-- BROWSE LIST -->
 <section class="browse">
-  <h2>Browse</h2>
-  <ul class="browse-list" id="browse-list"></ul>
+  <h2 class="reveal">Browse</h2>
+  <ul class="browse-list reveal" id="browse-list"></ul>
 </section>
 
 <footer>
@@ -194,7 +214,7 @@
   <p class="small">IAT 333 Group 5 · Student concept prototype · Version 3</p>
 </footer>
 
-<!-- FULL-SCREEN CATEGORY PAGE (slides in from the left) -->
+<!-- FULL-SCREEN CATEGORY PAGE -->
 <div class="catpage" id="catpage" aria-hidden="true">
   <div class="cp-bar">
     <button class="cp-back" id="cp-back">← Back</button>
