@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilou Florist (Version 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-v3.css">
+</head>
+<body>
+
+<!-- Green bar + sage wave -->
+<header class="bar">
+  <a href="#top" class="bar-logo">Nilou Florist</a>
+  <nav>
+    <a href="#creations">Creations</a>
+    <a href="#categories">Categories</a>
+    <a href="#seasonal">Seasonal</a>
+    <a href="#azadeh">Meet Azadeh</a>
+    <a href="#vision" class="bar-cta">Order</a>
+  </nav>
+  <svg class="wave" viewBox="0 0 720 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H720 V8 C600 8 560 62 420 60 C300 58 250 20 140 14 C80 10 40 6 0 0 Z" fill="#9cc3a0"/>
+    <path d="M60 4 C180 10 260 46 400 50 C520 54 590 18 720 14" fill="none" stroke="#2f4a3a" stroke-width="3"/>
+  </svg>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="hero-img" src="images/hero.jpg" alt="A wall planter overflowing with grasses, succulents and dried blooms">
+  <div class="hero-text">
+    <h1>Nilou<br>Florist</h1>
+    <p>Always better with flowers.</p>
+    <a href="#creations" class="btn">Explore her creations ↓</a>
+  </div>
+</section>
+
+<!-- CREATIONS: 3D globe -->
+<section class="creations" id="creations">
+  <div class="sec-title">
+    <h2>Creations</h2>
+    <p class="hint">Drag to spin · tap a photo to look closer</p>
+  </div>
+  <div class="globe-stage" id="stage">
+    <div class="globe" id="globe"></div>
+  </div>
+</section>
+
+<!-- EXPLORE CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="cat-head">
+    <h2>Explore<br>categories</h2>
+    <p>Four ways into Azadeh's work. Tap a category to open it.</p>
+  </div>
+  <div class="cat-collage" id="cat-collage"></div>
+  <svg class="swirl" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 180 C120 60 260 40 400 120" fill="none" stroke="#9cc3a0" stroke-width="26" stroke-linecap="round"/><path d="M0 180 C120 60 260 40 400 120" fill="none" stroke="#2f4a3a" stroke-width="3"/></svg>
+</section>
+
+<!-- SEASONAL -->
+<section class="seasonal" id="seasonal">
+  <div class="seasonal-head">
+    <h2>Seasonal</h2>
+    <p><span id="season-name"></span> · <span id="season-line"></span></p>
+  </div>
+  <div class="season-grid" id="season-grid"></div>
+</section>
+
+<!-- GET TO KNOW ME -->
+<section class="azadeh" id="azadeh">
+  <figure class="az-photo"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist, arranging flowers"></figure>
+  <div class="az-text">
+    <p class="tag">Get to know me</p>
+    <h2>Hi, I am Azadeh</h2>
+    <blockquote>"When I'm making flowers, I go into a different world."</blockquote>
+    <p>I named my studio after my daughter, Nilou, so every piece carries a little bit of family.</p>
+    <p>I run everything myself, from our first conversation to the final delivery. I listen to who the gift is for, choose each bloom by hand, and build something that has never been made before.</p>
+  </div>
+</section>
+
+<!-- TRUST MY VISION: brief -->
+<section class="vision" id="vision">
+  <div class="vision-side">
+    <p class="tag">Trust my vision</p>
+    <h2>Tell me about them.<br>I'll take care of the design.</h2>
+    <ol class="vision-steps">
+      <li><b>01</b> Share the occasion, budget and a little about them.</li>
+      <li><b>02</b> I confirm the details and price within 24 hours.</li>
+      <li><b>03</b> You get a photo of the finished piece before it's delivered.</li>
+    </ol>
+    <p class="small">I use the freshest seasonal blooms, so every piece is new. Most pieces are $60–$250. Delivery in North and West Vancouver, or pickup.</p>
+  </div>
+
+  <div class="brief-card">
+    <ol class="stepper" id="stepper">
+      <li class="active">Occasion</li><li>Recipient</li><li>Delivery</li><li>Review</li>
+    </ol>
+    <form id="brief-form" novalidate>
+      <fieldset class="step active">
+        <div id="inspo" class="inspo" hidden>
+          <img id="inspo-img" alt="">
+          <div><p class="small-label">Inspired by</p><p id="inspo-name"></p></div>
+          <button type="button" class="link" id="inspo-clear">Remove</button>
+        </div>
+        <p class="q">What's the occasion?</p>
+        <div class="choice">
+          <label><input type="radio" name="occasion" value="Birthday"><span>Birthday</span></label>
+          <label><input type="radio" name="occasion" value="Holidays"><span>Holidays</span></label>
+          <label><input type="radio" name="occasion" value="Valentine's"><span>Valentine's</span></label>
+          <label><input type="radio" name="occasion" value="Easter"><span>Easter</span></label>
+          <label><input type="radio" name="occasion" value="Mother's Day"><span>Mother's Day</span></label>
+          <label><input type="radio" name="occasion" value="Housewarming"><span>Housewarming</span></label>
+          <label><input type="radio" name="occasion" value="Thank You"><span>Thank You</span></label>
+          <label><input type="radio" name="occasion" value="Just Because"><span>Just Because</span></label>
+        </div>
+        <p class="q">Your budget: <strong id="budget-out">$100</strong></p>
+        <input type="range" id="budget" min="60" max="300" step="10" value="100">
+        <div class="scale"><span>$60</span><span>$300</span></div>
+      </fieldset>
+
+      <fieldset class="step">
+        <div class="row2">
+          <label class="field">Recipient's name<input name="rname" placeholder="e.g. Mina"></label>
+          <label class="field">Your relationship<input name="relation" placeholder="e.g. my mother"></label>
+        </div>
+        <p class="q">Colours they love</p>
+        <div class="choice">
+          <label><input type="checkbox" name="colours" value="Pinks"><span>Pinks</span></label>
+          <label><input type="checkbox" name="colours" value="Whites"><span>Whites</span></label>
+          <label><input type="checkbox" name="colours" value="Reds"><span>Reds</span></label>
+          <label><input type="checkbox" name="colours" value="Purples"><span>Purples</span></label>
+          <label><input type="checkbox" name="colours" value="Greens"><span>Greens</span></label>
+          <label><input type="checkbox" name="colours" value="Surprise me"><span>Surprise me</span></label>
+        </div>
+        <label class="field">Tell me about them
+          <textarea name="about" rows="3" placeholder="Their personality, style, home, a favourite flower…"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset class="step">
+        <p class="q">Delivery or pickup?</p>
+        <div class="choice">
+          <label><input type="radio" name="method" value="Delivery" checked><span>Delivery</span></label>
+          <label><input type="radio" name="method" value="Pickup"><span>Pickup</span></label>
+        </div>
+        <div class="row2">
+          <label class="field">Date needed<input type="date" name="date" id="date"></label>
+          <label class="field">Recipient's phone<input name="rphone" placeholder="(604) 555-0123"></label>
+        </div>
+        <label class="field" id="address-field">Delivery address<input name="address" placeholder="Street, city"></label>
+        <label class="field">Gift message card <span class="opt">(optional)</span>
+          <textarea name="message" rows="2" placeholder="Happy birthday, Mom!"></textarea>
+        </label>
+        <div class="row2">
+          <label class="field">Your name<input name="yname"></label>
+          <label class="field">Your email or phone<input name="ycontact"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <dl class="review" id="review"></dl>
+      </fieldset>
+
+      <p class="error" id="error" hidden></p>
+      <div class="form-nav">
+        <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+        <button type="button" class="btn" id="next">Next</button>
+      </div>
+    </form>
+
+    <div class="confirm" id="confirm" hidden>
+      <div class="check">✓</div>
+      <h3>Request sent.</h3>
+      <p>Thank you. I have your story and will be in touch soon.</p>
+      <ol class="timeline">
+        <li class="done"><b>Request received</b><span>Just now</span></li>
+        <li><b>I confirm details and price</b><span>Within 24 hours</span></li>
+        <li><b>A photo of your finished piece</b><span>See how I interpreted your story</span></li>
+        <li><b>Delivered to them</b><span>You'll be notified when it arrives</span></li>
+      </ol>
+      <button class="btn btn-ghost" id="restart">Start another request</button>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE LIST: each row opens a category -->
+<section class="browse">
+  <h2>Browse</h2>
+  <ul class="browse-list" id="browse-list"></ul>
+</section>
+
+<footer>
+  <p><b>Nilou Florist</b> · Handmade in North Vancouver, BC · <a href="https://www.instagram.com/nilouflorist/" target="_blank" rel="noopener">@nilouflorist</a></p>
+  <p class="small">IAT 333 Group 5 · Student concept prototype · Version 3</p>
+</footer>
+
+<!-- FULL-SCREEN CATEGORY PAGE (slides in from the left) -->
+<div class="catpage" id="catpage" aria-hidden="true">
+  <div class="cp-bar">
+    <button class="cp-back" id="cp-back">← Back</button>
+    <div class="cp-tabs" id="cp-tabs"></div>
+  </div>
+  <div class="cp-body">
+    <div class="cp-head">
+      <h2 id="cp-title"></h2>
+      <p id="cp-intro"></p>
+      <div class="cp-slider">
+        <label for="price">Budget: up to <strong id="price-out">Any</strong></label>
+        <input type="range" id="price" min="20" max="270" step="10" value="270">
+      </div>
+    </div>
+    <div class="cp-grid" id="cp-grid"></div>
+    <p class="empty" id="empty" hidden>Nothing in this budget yet. <a href="#vision" class="to-brief">Ask Azadeh to design one</a>.</p>
+  </div>
+</div>
+
+<!-- PIECE DETAIL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <img id="m-img" alt="">
+    <div class="modal-info">
+      <p class="tag" id="m-cat"></p>
+      <h3 id="m-name"></h3>
+      <p class="price" id="m-price"></p>
+      <p id="m-desc"></p>
+      <p class="small-label">What went into it</p>
+      <ul class="m-list" id="m-list"></ul>
+      <button class="btn" id="m-inspo">Use as inspiration</button>
+    </div>
+  </div>
+</div>
+
+<script src="main-v3.js"></script>
+</body>
+</html>
