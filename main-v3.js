@@ -47,52 +47,80 @@ const allPieces = [
   { name: "Spring Primrose", img: "easter-primrose-garden", cats: ["occasion"], occasion: "Easter", price: P(65), desc: "Primroses in a ceramic urn with porcelain bunnies.", made: ["Red and white primroses", "Spanish moss", "Ceramic urn", "Porcelain bunnies"] },
 ];
 
-// Bouquets & centrepieces section removed: drop that category and its bouquet-only pieces
+// Bouquets & centrepieces removed: drop that category and its bouquet-only pieces
 const pieces = allPieces
   .filter(p => p.img !== "gorgeous-bouquet")
   .map(p => ({ ...p, cats: p.cats.filter(c => c !== "bouquet") }))
   .filter(p => p.cats.length);
+const byName = n => pieces.find(p => p.name === n);
+const $ = id => document.getElementById(id);
 
 // ===== Categories =====
-// cover: swap for your cut-out PNGs (e.g. "images/cat-cacti.png"). JPGs get a soft frame; PNGs float.
+// photos: the two pieces shown for each category. To use your Figma cut-outs, add
+// e.g. png: "images/cacti-1.png" to a photo and it will float without the soft fade.
 const categories = [
-  { key: "cactus", name: "Cacti", cover: "images/cat-cacti.jpg", note: "low-care · sculptural", intro: "Hardy, sculptural and nearly care-free. Cacti and succulents arranged into little desert scenes." },
-  { key: "mini", name: "Miniature Living Gardens", cover: "images/cat-mini.jpg", note: "tiny worlds · they keep growing", intro: "Whole little worlds in a bowl, urn or glass globe, with moss, stones and tiny figures. A gift that keeps growing." },
-  { key: "orchid", name: "Orchids", cover: "images/cat-orchids.jpg", note: "elegant · long-lasting", intro: "Elegant orchids paired with moss, driftwood and succulents. Graceful pieces that bloom for weeks." },
-  { key: "occasion", name: "Occasions", cover: "images/cat-occasions.jpg", note: "holidays · birthdays · Valentine's", intro: "Pieces made for the moments that matter: holidays, Valentine's, Easter, Mother's Day and more." }
+  { key: "cactus", name: "Cacti", note: "Hardy, sculptural and nearly care-free little desert scenes.", photos: [{ piece: "Barrel Cactus Garden" }, { piece: "Bunny Ear Cactus Garden" }] },
+  { key: "mini", name: "Miniature Gardens", note: "Whole tiny worlds with moss, stones and figures. A gift that keeps growing.", photos: [{ piece: "Lovely Garden" }, { piece: "Glass Globe Terrarium" }] },
+  { key: "orchid", name: "Orchids", note: "Elegant orchids with moss, driftwood and succulents that bloom for weeks.", photos: [{ piece: "Grand Orchid Bowl" }, { piece: "White Orchid Globe" }] },
+  { key: "occasion", name: "Occasions", note: "Holidays, Valentine's, Easter, Mother's Day and every moment worth marking.", photos: [{ piece: "Holiday Basket" }, { piece: "Lovely Amy" }] }
 ];
 const catByKey = Object.fromEntries(categories.map(c => [c.key, c]));
 const label = p => p.occasion || catByKey[p.cats[0]].name;
-const $ = id => document.getElementById(id);
+const count = key => pieces.filter(p => p.cats.includes(key)).length;
 
-// ===== 3D Creations globe =====
+// ===== Scroll fade in AND fade out =====
+const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting)),
+  { threshold: 0.18, rootMargin: "-6% 0px -6% 0px" });
+const watch = root => root.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// ===== 3D Creations globe (360° drag on both axes) =====
 const globe = $("globe"), stage = $("stage");
-const rings = [-62, -36, -12, 12, 36, 62];
-let tiles = [], k = 0;
+let tiles = [];
 function buildGlobe() {
-  const R = Math.min(270, stage.clientWidth * 0.36);
-  const small = stage.clientWidth < 700;
-  globe.innerHTML = "";
-  k = 0;
-  rings.forEach(lat => {
-    const n = Math.max(5, Math.round((small ? 11 : 16) * Math.cos(lat * Math.PI / 180)));
+  const W = stage.clientWidth, small = W < 700;
+  const R = Math.min(300, W * 0.36);
+  const rings = [[-80, 3], [-54, 8], [-27, 11], [0, 13], [27, 11], [54, 8], [80, 3]];
+  globe.innerHTML = ""; tiles = [];
+  let k = 0;
+  rings.forEach(([lat, n]) => {
+    if (small) n = Math.max(2, Math.round(n * 0.75));
     for (let i = 0; i < n; i++) {
       const p = pieces[k++ % pieces.length];
+      const lon = (360 / n) * i + (lat === 0 ? 0 : lat / 3);
       const b = document.createElement("button");
-      b.className = "tile";
-      b.dataset.i = pieces.indexOf(p);
-      b.setAttribute("aria-label", p.name);
-      b.style.transform = `rotateY(${(360 / n) * i + (lat % 24)}deg) rotateX(${lat}deg) translateZ(${R}px)`;
+      b.className = "tile"; b.dataset.i = pieces.indexOf(p); b.setAttribute("aria-label", p.name);
+      b.style.transform = `rotateY(${lon}deg) rotateX(${lat}deg) translateZ(${R}px)`;
       b.innerHTML = `<img src="images/${p.img}.jpg" alt="" loading="lazy" draggable="false">`;
-      globe.appendChild(b);
+      globe.appendChild(b); tiles.push({ el: b, lon, lat });
     }
   });
+  // two orbit rings that spin with the globe for depth
+  [[90, 0, 1.22], [90, 60, 1.32]].forEach(([ax, ay, s]) => {
+    const o = document.createElement("div");
+    o.className = "orbit";
+    const d = R * 2 * s;
+    o.style.cssText = `width:${d}px;height:${d}px;margin:${-d / 2}px 0 0 ${-d / 2}px;transform:rotateY(${ay}deg) rotateX(${ax}deg)`;
+    globe.appendChild(o);
+  });
 }
-let rx = -8, ry = 0, vy = 0.12, dragging = false, moved = 0, lastX = 0, lastY = 0;
+let rx = -12, ry = 0, vx = 0, vy = 0.15, dragging = false, moved = 0, lastX = 0, lastY = 0;
+const rad = d => d * Math.PI / 180;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function tick() {
-  if (!dragging) { ry += reduce ? 0 : vy; vy += (0.12 - vy) * 0.02; }
+  if (!dragging) {
+    ry += reduce ? 0 : vy; rx += vx;
+    vy += (0.15 - vy) * 0.02; vx *= 0.95;   // ease back to a gentle auto-spin
+  }
   globe.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  // depth shading: tiles facing away get smaller, dimmer and blurrier
+  for (const t of tiles) {
+    const phi = rad(t.lon + ry), la = rad(t.lat), ax = rad(rx);
+    const z = -Math.sin(la) * Math.sin(ax) + Math.cos(la) * Math.cos(phi) * Math.cos(ax); // -1 back … 1 front
+    const f = (z + 1) / 2;
+    t.el.style.opacity = (0.18 + 0.82 * f * f).toFixed(2);
+    t.el.style.filter = `brightness(${(0.65 + 0.4 * f).toFixed(2)}) blur(${((1 - f) * 1.6).toFixed(1)}px)`;
+    t.el.style.pointerEvents = z > 0.1 ? "auto" : "none";
+  }
   requestAnimationFrame(tick);
 }
 stage.addEventListener("pointerdown", e => {
@@ -103,8 +131,8 @@ stage.addEventListener("pointermove", e => {
   if (!dragging) return;
   const dx = e.clientX - lastX, dy = e.clientY - lastY;
   moved += Math.abs(dx) + Math.abs(dy);
-  ry += dx * 0.35; vy = dx * 0.35;
-  rx = Math.max(-40, Math.min(40, rx - dy * 0.25));
+  ry += dx * 0.4; rx -= dy * 0.4;           // no limits: full 360° both ways
+  vy = dx * 0.4; vx = -dy * 0.4;
   lastX = e.clientX; lastY = e.clientY;
 });
 stage.addEventListener("pointerup", e => {
@@ -115,24 +143,84 @@ stage.addEventListener("pointerup", e => {
   }
 });
 stage.addEventListener("pointercancel", () => { dragging = false; stage.classList.remove("dragging"); });
-stage.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("tile")) openPiece(pieces[e.target.dataset.i]); });
 buildGlobe(); tick();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildGlobe, 200); });
 
-// ===== Explore categories collage + browse list =====
-const count = key => pieces.filter(p => p.cats.includes(key)).length;
-$("cat-collage").innerHTML = categories.map(c => `
-  <button class="cat-item" data-cat="${c.key}">
-    <div class="cat-img ${c.cover.endsWith(".png") ? "" : "photo"}"><img src="${c.cover}" alt=""></div>
-    <div>
-      <p class="cat-name">“${c.name}”</p>
-      <p class="cat-note">${c.note}</p>
-      <span class="cat-count">${count(c.key)} pieces →</span>
-    </div>
-  </button>`).join("");
-$("browse-list").innerHTML = categories.map(c => `
-  <li><button data-cat="${c.key}">${c.name} <small>${count(c.key)} pieces →</small></button></li>`).join("");
-document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => openCat(b.dataset.cat)));
+// ===== Explore categories: two per spread, popping from left and right =====
+function catBlock(c, side) {
+  const figs = c.photos.map((ph, i) => {
+    const p = byName(ph.piece);
+    return `<figure class="cut c${i + 1} ${ph.png ? "png" : ""}">
+      <img src="${ph.png || `images/${p.img}.jpg`}" alt="${p.name}">
+      <figcaption><span>${p.name} · from $${p.price}</span></figcaption></figure>`;
+  }).join("");
+  return `<article class="cat-block reveal ${side === "left" ? "from-left" : "from-right right"}" data-cat="${c.key}" tabindex="0">
+    <div class="cat-photos">${figs}</div>
+    <h3 class="cat-name">“${c.name}”</h3>
+    <p class="cat-note">${c.note}</p>
+    <button class="cat-open" data-cat="${c.key}">Explore ${count(c.key)} pieces →</button>
+  </article>`;
+}
+$("spreads").innerHTML = [0, 2].map(i =>
+  `<div class="spread">${catBlock(categories[i], "left")}${catBlock(categories[i + 1], "right")}</div>`).join("");
+$("browse-list").innerHTML = categories.map(c =>
+  `<li><button data-cat="${c.key}">${c.name} <small>${count(c.key)} pieces →</small></button></li>`).join("");
+document.querySelectorAll(".cat-block, .browse-list button").forEach(b => {
+  b.addEventListener("click", () => openCat(b.dataset.cat));
+  b.addEventListener("keydown", e => { if (e.key === "Enter") openCat(b.dataset.cat); });
+});
+
+// ===== Anatomy of an arrangement (hover breakdown) =====
+// x / y = position on the photo in %. side = which side the label opens.
+// SAMPLE notes: confirm the details with Azadeh.
+const anatomy = [
+  { piece: "Grand Orchid Bowl", spots: [
+    { x: 45, y: 9, side: "right", t: "Magenta orchids", d: "Tall stems give height and a bold crown of colour." },
+    { x: 8, y: 31, side: "left", t: "Curly willow", d: "Thin branches add movement and a wild, natural line." },
+    { x: 36, y: 31, side: "left", t: "Pink orchids", d: "A softer middle layer between the bright top and white base." },
+    { x: 58, y: 46, side: "right", t: "White orchids", d: "Bright whites up front draw the eye in." },
+    { x: 30, y: 72, side: "left", t: "Moss & succulents", d: "Cover the soil for a finished, garden-like base." },
+    { x: 55, y: 88, side: "right", t: "Textured white bowl", d: "A heavy bowl keeps tall orchids steady and lets colour shine." } ] },
+  { piece: "Holiday Basket", spots: [
+    { x: 40, y: 22, side: "left", t: "Lemon cypress", d: "A living mini tree that smells fresh and lasts for months." },
+    { x: 88, y: 26, side: "left", t: "White kalanchoe", d: "Small winter blooms that brighten the green." },
+    { x: 60, y: 47, side: "right", t: "Wooden moose", d: "A playful pick that makes it feel festive." },
+    { x: 25, y: 62, side: "left", t: "Lantern & LED candle", d: "A warm, safe glow for holiday evenings." },
+    { x: 55, y: 77, side: "right", t: "Trailing pilea", d: "Spills over the edge for a soft, natural shape." },
+    { x: 30, y: 89, side: "left", t: "Wicker basket", d: "Rustic, light and easy to reuse." } ] },
+  { piece: "Lovely Garden", spots: [
+    { x: 55, y: 22, side: "right", t: "Zebra haworthia", d: "Spiky stripes create a tall focal point." },
+    { x: 23, y: 36, side: "left", t: "Flowering accents", d: "Tiny purple blooms add a pop of colour." },
+    { x: 41, y: 51, side: "left", t: "Bird bath", d: "Miniature props turn the planter into a story." },
+    { x: 74, y: 50, side: "right", t: "Gardener figurine", d: "The little character who 'tends' the garden." },
+    { x: 36, y: 72, side: "left", t: "Moss lawn", d: "A soft green ground that ties everything together." },
+    { x: 55, y: 90, side: "right", t: "Stone urn", d: "A classic carved urn, like a garden statue." } ] },
+  { piece: "Bunny Ear Cactus Garden", spots: [
+    { x: 55, y: 36, side: "right", t: "Bunny ear cacti", d: "Fuzzy pads that look soft but need almost no care." },
+    { x: 32, y: 53, side: "left", t: "Mini daisies", d: "Tiny pops of pink and white." },
+    { x: 55, y: 53, side: "right", t: "Bunny figurines", d: "A sweet touch for Easter." },
+    { x: 84, y: 52, side: "left", t: "Black gravel", d: "Makes the green stand out and helps drainage." },
+    { x: 42, y: 70, side: "left", t: "Celadon bowl", d: "Glossy pebble texture that echoes the stones." } ] }
+];
+let ana = 0;
+function renderAna(dir = 1) {
+  const a = anatomy[ana], p = byName(a.piece);
+  $("ana-stage").innerHTML = `<figure class="ana-fig ${dir < 0 ? "left" : ""}">
+    <img src="images/${p.img}.jpg" alt="${p.name}">
+    ${a.spots.map(s => `<button class="spot" style="left:${s.x}%;top:${s.y}%" data-side="${s.side}" aria-label="${s.t}">
+      <span class="dot"></span><span class="spot-label"><b>${s.t}</b>${s.d}</span></button>`).join("")}
+  </figure>`;
+  $("ana-name").textContent = p.name;
+  $("ana-dots").innerHTML = anatomy.map((_, i) => `<button class="${i === ana ? "active" : ""}" data-i="${i}" aria-label="Arrangement ${i + 1}"></button>`).join("");
+}
+$("ana-prev").onclick = () => { ana = (ana - 1 + anatomy.length) % anatomy.length; renderAna(-1); };
+$("ana-next").onclick = () => { ana = (ana + 1) % anatomy.length; renderAna(1); };
+$("ana-dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const d = +b.dataset.i > ana ? 1 : -1; ana = +b.dataset.i; renderAna(d); } });
+$("ana-stage").addEventListener("click", e => {          // tap support for phones
+  const s = e.target.closest(".spot");
+  document.querySelectorAll(".spot").forEach(x => x.classList.toggle("on", x === s && !x.classList.contains("on")));
+});
+renderAna();
 
 // ===== Full-screen category page =====
 const catpage = $("catpage"), price = $("price");
@@ -140,7 +228,6 @@ let currentCat = "cactus";
 $("cp-tabs").innerHTML = categories.map(c => `<button class="cp-tab" data-tab="${c.key}">${c.name}</button>`).join("");
 $("cp-tabs").addEventListener("click", e => { const t = e.target.closest(".cp-tab"); if (t) { currentCat = t.dataset.tab; renderCat(); } });
 price.addEventListener("input", renderCat);
-
 function openCat(key) {
   currentCat = key; price.value = 270;
   catpage.classList.add("open"); catpage.setAttribute("aria-hidden", "false");
@@ -156,7 +243,7 @@ function renderCat() {
   const c = catByKey[currentCat], max = +price.value;
   document.querySelectorAll(".cp-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === currentCat));
   $("cp-title").textContent = c.name;
-  $("cp-intro").textContent = c.intro;
+  $("cp-intro").textContent = c.note;
   $("price-out").textContent = max >= 270 ? "Any" : `$${max}`;
   const list = pieces.filter(p => p.cats.includes(currentCat) && p.price <= max);
   $("cp-grid").innerHTML = list.map((p, i) => `
@@ -181,7 +268,7 @@ const seasons = [
 const season = seasons.find(s => s.months.includes(new Date().getMonth()));
 $("season-name").textContent = season.name;
 $("season-line").textContent = season.line;
-$("season-grid").innerHTML = season.picks.map(n => pieces.find(p => p.name === n)).filter(Boolean).map((p, i) => `
+$("season-grid").innerHTML = season.picks.map(byName).filter(Boolean).map((p, i) => `
   <button class="season-card" data-i="${pieces.indexOf(p)}">
     ${i === 0 ? `<span class="sticker">Best<br>Pick</span>` : ""}
     <img src="images/${p.img}.jpg" alt="${p.name}" loading="lazy">
@@ -221,7 +308,6 @@ budget.addEventListener("input", () => (budgetOut.textContent = `$${budget.value
 const minDate = new Date(); minDate.setDate(minDate.getDate() + 2);
 $("date").min = minDate.toISOString().slice(0, 10);
 form.addEventListener("change", e => { if (e.target.name === "method") $("address-field").hidden = e.target.value === "Pickup"; });
-
 const val = n => form.elements[n]?.value?.trim() || "";
 const checked = n => form.querySelector(`[name=${n}]:checked`)?.value;
 function show(n) {
@@ -281,11 +367,4 @@ $("m-inspo").onclick = () => {
   setTimeout(() => $("vision").scrollIntoView({ behavior: "smooth" }), 350);
 };
 
-// ===== Explore categories: pop in from alternating sides when scrolled into view =====
-const catIO = new IntersectionObserver(entries => entries.forEach(en => {
-  if (en.isIntersecting) { en.target.classList.add("in"); catIO.unobserve(en.target); }
-}), { threshold: 0.25 });
-document.querySelectorAll(".cat-item").forEach((el, i) => {
-  el.style.transitionDelay = `${(i % 2) * 120}ms`;
-  catIO.observe(el);
-});
+watch(document);
