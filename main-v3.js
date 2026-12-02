@@ -55,32 +55,14 @@ const pieces = allPieces
 const byName = n => pieces.find(p => p.name === n);
 const $ = id => document.getElementById(id);
 
-// ===== Categories + their arrangement breakdowns (shown in the studio) =====
-// x / y = dot position on the photo in %. SAMPLE notes: confirm with Azadeh.
+// ===== Categories =====
+// photos: the two pieces shown for each category. To use your Figma cut-outs, add
+// e.g. png: "images/cacti-1.png" to a photo and it will float without the soft fade.
 const categories = [
-  { key: "cactus", name: "Cacti", note: "Hardy, sculptural and nearly care-free little desert scenes.", piece: "Bunny Ear Cactus Garden", parts: [
-    { x: 55, y: 36, t: "Bunny ear cacti", d: "Fuzzy pads that look soft but need almost no care." },
-    { x: 32, y: 53, t: "Bunnies & mini daisies", d: "A sweet storytelling touch with tiny pops of pink." },
-    { x: 84, y: 52, t: "Black gravel", d: "Makes the green stand out and helps drainage." },
-    { x: 42, y: 70, t: "Celadon bowl", d: "Glossy pebble texture that echoes the stones." } ] },
-  { key: "mini", name: "Miniature Gardens", note: "Whole tiny worlds with moss, stones and figures. A gift that keeps growing.", piece: "Lovely Garden", parts: [
-    { x: 55, y: 22, t: "Zebra haworthia", d: "Spiky stripes create a tall focal point." },
-    { x: 41, y: 51, t: "Bird bath", d: "Miniature props turn the planter into a story." },
-    { x: 74, y: 50, t: "Gardener figurine", d: "The little character who 'tends' the garden." },
-    { x: 36, y: 72, t: "Moss lawn", d: "A soft green ground that ties it together." },
-    { x: 55, y: 90, t: "Stone urn", d: "A classic carved urn, like a garden statue." } ] },
-  { key: "orchid", name: "Orchids", note: "Elegant orchids with moss, driftwood and succulents that bloom for weeks.", piece: "Grand Orchid Bowl", parts: [
-    { x: 45, y: 9, t: "Magenta orchids", d: "Tall stems give height and a bold crown of colour." },
-    { x: 36, y: 31, t: "Pink orchids", d: "A softer middle layer of colour." },
-    { x: 58, y: 46, t: "White orchids", d: "Bright whites up front draw the eye in." },
-    { x: 30, y: 72, t: "Moss & succulents", d: "Cover the soil for a finished base." },
-    { x: 55, y: 88, t: "Textured bowl", d: "Heavy enough to keep tall stems steady." } ] },
-  { key: "occasion", name: "Occasions", note: "Holidays, Valentine's, Easter, Mother's Day and every moment worth marking.", piece: "Holiday Basket", parts: [
-    { x: 40, y: 22, t: "Lemon cypress", d: "A living mini tree that lasts for months." },
-    { x: 88, y: 26, t: "White kalanchoe", d: "Small winter blooms that brighten the green." },
-    { x: 60, y: 47, t: "Wooden moose", d: "A playful pick that makes it festive." },
-    { x: 25, y: 62, t: "Lantern & LED candle", d: "A warm, safe holiday glow." },
-    { x: 30, y: 89, t: "Wicker basket", d: "Rustic, light and easy to reuse." } ] }
+  { key: "cactus", name: "Cacti", note: "Hardy, sculptural and nearly care-free little desert scenes.", photos: [{ piece: "Barrel Cactus Garden" }, { piece: "Bunny Ear Cactus Garden" }] },
+  { key: "mini", name: "Miniature Gardens", note: "Whole tiny worlds with moss, stones and figures. A gift that keeps growing.", photos: [{ piece: "Lovely Garden" }, { piece: "Glass Globe Terrarium" }] },
+  { key: "orchid", name: "Orchids", note: "Elegant orchids with moss, driftwood and succulents that bloom for weeks.", photos: [{ piece: "Grand Orchid Bowl" }, { piece: "White Orchid Globe" }] },
+  { key: "occasion", name: "Occasions", note: "Holidays, Valentine's, Easter, Mother's Day and every moment worth marking.", photos: [{ piece: "Holiday Basket" }, { piece: "Lovely Amy" }] }
 ];
 const catByKey = Object.fromEntries(categories.map(c => [c.key, c]));
 const label = p => p.occasion || catByKey[p.cats[0]].name;
@@ -88,199 +70,157 @@ const count = key => pieces.filter(p => p.cats.includes(key)).length;
 
 // ===== Scroll fade in AND fade out =====
 const io = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting)),
-  { threshold: 0.15, rootMargin: "-5% 0px -5% 0px" });
+  { threshold: 0.18, rootMargin: "-6% 0px -6% 0px" });
+const watch = root => root.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-// ===== Seasons: flowers in bloom (notebook + strip) =====
-// SAMPLE meanings and seasons: confirm with Azadeh.
-const seasons = [
-  { months: [10, 11, 0, 1], name: "winter", flowers: [
-    { f: "Orchid", latin: "Phalaenopsis", meaning: "Love, beauty and quiet strength.", when: "Blooms all winter indoors", piece: "Grand Orchid Bowl" },
-    { f: "Christmas Cactus", latin: "Schlumbergera", meaning: "Joy and warmth. It flowers when the days are shortest.", when: "November – January", piece: "Echeveria & Christmas Cactus" },
-    { f: "Rose", latin: "Rosa", meaning: "Pink says thank you; red says I love you.", when: "All season, peak for Valentine's", piece: "Lovely Amy" },
-    { f: "Kalanchoe", latin: "Kalanchoe blossfeldiana", meaning: "Lasting affection and good luck for the new year.", when: "December – March", piece: "Holiday Basket" } ] },
-  { months: [2, 3, 4], name: "spring", flowers: [
-    { f: "Primrose", latin: "Primula", meaning: "Young love and new beginnings.", when: "March – May", piece: "Spring Primrose" },
-    { f: "Azalea", latin: "Rhododendron", meaning: "Take care of yourself, for me.", when: "April – May", piece: "Spring Hen Garden" },
-    { f: "Daisy", latin: "Bellis", meaning: "Innocence and fresh starts.", when: "Spring", piece: "Bunny Ear Cactus Garden" },
-    { f: "Orchid", latin: "Dendrobium", meaning: "Refinement and thoughtfulness.", when: "Spring", piece: "Berry Orchid Teacup" } ] },
-  { months: [5, 6, 7], name: "summer", flowers: [
-    { f: "Cactus Flower", latin: "Cactaceae", meaning: "Endurance and warmth.", when: "June – August", piece: "Barrel Cactus Garden" },
-    { f: "Echeveria", latin: "Echeveria", meaning: "Strength that grows slowly and lasts.", when: "Summer", piece: "Swan Garden" },
-    { f: "Jade", latin: "Crassula ovata", meaning: "Good fortune and friendship.", when: "All summer", piece: "Glass Globe Terrarium" },
-    { f: "Golden Orchid", latin: "Phalaenopsis", meaning: "Joy and new friendship.", when: "Summer", piece: "Golden Orchid Garden" } ] },
-  { months: [8, 9], name: "fall", flowers: [
-    { f: "African Violet", latin: "Saintpaulia", meaning: "Faithfulness and devotion.", when: "September – October", piece: "Alocasia Garden" },
-    { f: "Begonia", latin: "Begonia", meaning: "Warm, harvest colours for cozy homes.", when: "Fall", piece: "Autumn Gourd Garden" },
-    { f: "Orchid", latin: "Phalaenopsis", meaning: "Love, beauty and quiet strength.", when: "All year indoors", piece: "Grand Orchid Bowl" },
-    { f: "Echeveria", latin: "Echeveria", meaning: "Enduring care.", when: "Fall", piece: "Desert Dish Garden" } ] }
-];
-const season = seasons.find(s => s.months.includes(new Date().getMonth()));
-$("sc-season").textContent = season.name[0].toUpperCase() + season.name.slice(1);
-$("sc-thumbs").innerHTML = season.flowers.map(f => { const p = byName(f.piece); return p ? `<div class="sc-thumb"><img src="images/${p.img}.jpg" alt="${f.f}"><span>${f.f}</span></div>` : ""; }).join("");
-$("bloom-season").textContent = season.name;
-
-// ===== The studio: pieces on the worktable open their breakdown =====
-const stage = $("studio-stage"), bk = $("bk");
-const tableX = { cactus: 12, mini: 28, orchid: 56, occasion: 69 }, tilt = { cactus: -3, mini: 2, orchid: -2, occasion: 3 };
-$("table-items").innerHTML = categories.map((c, i) => `
-  <button class="item" data-cat="${c.key}" style="left:${tableX[c.key]}%;--r:${tilt[c.key]}deg;--dl:${300 + i * 150}ms" aria-label="${c.name}: see the breakdown">
-    <span class="item-card"><img src="images/${byName(c.piece).img}.jpg" alt=""></span><span class="item-ring"></span>
-    <span class="item-tag">No.0${i + 1} · ${c.name}</span>
-  </button>`).join("");
-let bkIdx = -1, bkPinned = false, hoverT;
-function openBk(i) {
-  bkIdx = (i + categories.length) % categories.length;
-  const c = categories[bkIdx], p = byName(c.piece);
-  $("bk-kicker").textContent = `No.0${bkIdx + 1} · Arrangement breakdown`;
-  $("bk-title").innerHTML = `${c.name} <em>· ${p.name}</em>`;
-  $("bk-fig").innerHTML = `<img src="images/${p.img}.jpg" alt="${p.name}">` + c.parts.map((s, k) => {
-    const side = s.x < 50 ? "left" : "right", dl = `--dl:${200 + k * 120}ms`;
-    // labels sit outside the photo, with a leader line running in to the dot
-    const line = side === "left" ? `left:-24px;width:calc(${s.x}% + 24px)` : `left:${s.x}%;width:calc(${100 - s.x}% + 24px)`;
-    return `<span class="bk-line" style="top:${s.y}%;${line};${dl}"></span>
-      <span class="bk-spot" data-n="${k + 1}" style="left:${s.x}%;top:${s.y}%"></span>
-      <span class="bk-label ${side}" style="top:${s.y}%;${dl}"><b>${s.t}</b>${s.d}</span>`;
-  }).join("");
-  // keep wide photos narrow enough that the labels fit beside them
-  const fig = $("bk-fig"), fimg = fig.querySelector("img");
-  const fit = () => { if (matchMedia("(max-width: 900px)").matches) { fig.style.height = ""; return; }
-    const ar = fimg.naturalWidth / fimg.naturalHeight || 1;
-    fig.style.height = Math.min(stage.clientHeight * 0.66, (stage.clientWidth * 0.42) / ar) + "px"; };
-  fimg.complete ? fit() : fimg.addEventListener("load", fit, { once: true });
-  // re-trigger the entrance animation
-  fig.style.animation = "none"; void fig.offsetWidth; fig.style.animation = "";
-  $("bk-list").innerHTML = c.parts.map(s => `<li><span><b>${s.t}</b>${s.d}</span></li>`).join("");
-  $("bk-dots").innerHTML = categories.map((_, k) => `<button class="${k === bkIdx ? "active" : ""}" data-k="${k}" aria-label="${categories[k].name}"></button>`).join("");
-  $("bk-open").textContent = `Explore ${count(c.key)} ${c.name.toLowerCase()} pieces →`;
-  $("bk-open").dataset.cat = c.key;
-  bk.hidden = false;
-  document.querySelectorAll(".item").forEach(b => b.classList.toggle("active", b.dataset.cat === c.key));
-}
-function closeBk() { bk.hidden = true; bkPinned = false; bkIdx = -1; document.querySelectorAll(".item").forEach(b => b.classList.remove("active")); }
-document.querySelectorAll(".item").forEach((b, i) => {
-  b.addEventListener("mouseenter", () => { clearTimeout(hoverT); hoverT = setTimeout(() => openBk(i), 180); });
-  b.addEventListener("mouseleave", () => clearTimeout(hoverT));
-  b.addEventListener("click", () => { clearTimeout(hoverT); bkPinned = true; openBk(i); });
-  b.addEventListener("focus", () => openBk(i));
-});
-stage.addEventListener("mouseleave", () => { clearTimeout(hoverT); if (!bkPinned && matchMedia("(min-width: 901px)").matches) closeBk(); });
-$("bk-close").onclick = closeBk;
-$("bk-prev").onclick = () => { bkPinned = true; openBk(bkIdx - 1); };
-$("bk-next").onclick = () => { bkPinned = true; openBk(bkIdx + 1); };
-$("bk-dots").addEventListener("click", e => { const d = e.target.closest("button"); if (d) { bkPinned = true; openBk(+d.dataset.k); } });
-$("bk-open").onclick = () => openCat($("bk-open").dataset.cat);
-
-// 3D tilt: the room turns gently as you move the mouse (cards sit in front, so they shift more)
-const scene = $("scene");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  stage.addEventListener("mousemove", e => {
-    if (!bk.hidden) return;
-    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    scene.style.setProperty("--ty", `${(x * 7).toFixed(2)}deg`);
-    scene.style.setProperty("--tx", `${(-y * 5).toFixed(2)}deg`);
-  });
-  stage.addEventListener("mouseleave", () => { scene.style.setProperty("--ty", "0deg"); scene.style.setProperty("--tx", "0deg"); });
-}
-
-// dust in the light + a few drifting petals
-(function air() {
-  const cv = $("petals"), ctx = cv.getContext("2d");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let W, H, ps = [], running = false;
-  const dpr = Math.min(devicePixelRatio, 2);
-  const size = () => { W = cv.width = cv.clientWidth * dpr; H = cv.height = cv.clientHeight * dpr; };
-  const dust = () => ({ k: "d", x: Math.random() * W, y: Math.random() * H, r: (0.6 + Math.random() * 1.6) * dpr, vx: (Math.random() - .5) * .15, vy: -(.05 + Math.random() * .2), t: Math.random() * 6 });
-  const petal = top => ({ k: "p", x: Math.random() * W, y: top ? -20 : Math.random() * H, r: (4 + Math.random() * 4) * dpr, vy: (.3 + Math.random() * .4) * dpr, vx: (Math.random() - .5) * .3, a: Math.random() * 6, va: (Math.random() - .5) * .03,
-    c: ["rgba(248,244,236,.8)", "rgba(123,45,59,.5)", "rgba(156,181,154,.65)"][Math.floor(Math.random() * 3)] });
-  size(); ps = [...Array.from({ length: 70 }, dust), ...Array.from({ length: 8 }, () => petal(false))];
-  addEventListener("resize", size);
-  function draw() {
-    if (!running) return;
-    ctx.clearRect(0, 0, W, H);
-    for (const p of ps) {
-      if (p.k === "d") {
-        p.t += .02; p.x += p.vx + Math.sin(p.t) * .1; p.y += p.vy;
-        if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
-        const glowAt = Math.max(0, 1 - Math.abs(p.x / W - .55 - (p.y / H) * -.3) * 3); // brighter inside the light band
-        ctx.fillStyle = `rgba(255,244,214,${(.25 + glowAt * .6 + Math.sin(p.t * 2) * .1).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      } else {
-        p.y += p.vy; p.x += p.vx + Math.sin(p.y / 60) * .3; p.a += p.va;
-        if (p.y > H + 20) Object.assign(p, petal(true));
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
+// ===== 3D Creations globe (360° drag on both axes) =====
+const globe = $("globe"), stage = $("stage");
+let tiles = [];
+function buildGlobe() {
+  const W = stage.clientWidth, small = W < 700;
+  const R = Math.min(300, W * 0.36);
+  const rings = [[-80, 3], [-54, 8], [-27, 11], [0, 13], [27, 11], [54, 8], [80, 3]];
+  globe.innerHTML = ""; tiles = [];
+  let k = 0;
+  rings.forEach(([lat, n]) => {
+    if (small) n = Math.max(2, Math.round(n * 0.75));
+    for (let i = 0; i < n; i++) {
+      const p = pieces[k++ % pieces.length];
+      const lon = (360 / n) * i + (lat === 0 ? 0 : lat / 3);
+      const b = document.createElement("button");
+      b.className = "tile"; b.dataset.i = pieces.indexOf(p); b.setAttribute("aria-label", p.name);
+      b.style.transform = `rotateY(${lon}deg) rotateX(${lat}deg) translateZ(${R}px)`;
+      b.innerHTML = `<img src="images/${p.img}.jpg" alt="" loading="lazy" draggable="false">`;
+      globe.appendChild(b); tiles.push({ el: b, lon, lat });
     }
-    requestAnimationFrame(draw);
-  }
-  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) draw(); }).observe(stage);
-})();
-
-// ===== Flip notebook =====
-const book = $("book");
-const fl = season.flowers.map(f => ({ ...f, p: byName(f.piece) })).filter(f => f.p);
-const infoPage = (f, i) => `<div class="pg"><span class="pg-frame"></span><p class="pg-num">${String(i + 1).padStart(2, "0")} / ${String(fl.length).padStart(2, "0")}</p>
-  <p class="pg-flower">${f.f}</p><p class="pg-latin">${f.latin}</p>
-  <p class="pg-label">What it means</p><p class="pg-meaning">${f.meaning}</p>
-  <span class="pg-pill">In season · ${f.when}</span></div>`;
-const photoPage = f => `<div class="pg"><span class="pg-frame"></span><figure class="pg-photo"><img src="images/${f.p.img}.jpg" alt="${f.p.name}"><figcaption>${f.p.name}</figcaption></figure>
-  <button class="pg-insp" data-piece="${f.p.name}">See the inspiration →</button></div>`;
-const fronts = [`<div class="pg pg-cover"><span class="pg-frame"></span><p class="pg-num">NILOU FLORIST · ${season.name.toUpperCase()}</p><p class="pg-flower">The Garden<br>Notebook</p><p>Turn the page to meet this season\'s flowers →</p></div>`,
-  ...fl.map(photoPage)];
-const backs = [...fl.map(infoPage), `<div class="pg pg-intro"><span class="pg-frame"></span><p class="pg-flower">One of a kind</p>
-  <p>Every piece is designed from scratch around the person it's for. These flowers are a starting point, not a copy.</p>
-  <a href="#vision" class="btn" style="margin-top:18px">Request your own piece</a></div>`];
-book.innerHTML = `
-  <div class="page-base left"><div class="pg pg-intro"><span class="pg-frame"></span><p class="pg-label">Fresh this ${season.name}</p><ul>${fl.map(f => `<li>${f.f}</li>`).join("")}</ul></div></div>
-  <div class="page-base right"><div class="pg pg-intro"><span class="pg-frame"></span><p class="pg-flower" style="font-size:40px">Always better<br>with flowers</p></div></div>
-  ${fronts.map((fr, i) => `<div class="leaf" data-i="${i}"><div class="face front">${fr}</div><div class="face back">${backs[i]}</div></div>`).join("")}`;
-const leaves = [...book.querySelectorAll(".leaf")];
-let turned = 0;
-function layoutBook() {
-  leaves.forEach((l, i) => {
-    l.classList.toggle("flipped", i < turned);
-    l.style.zIndex = i < turned ? 10 + i : 10 + leaves.length - i;
   });
-  $("book-prev").disabled = turned === 0;
-  $("book-next").disabled = turned === leaves.length;
+  // two orbit rings that spin with the globe for depth
+  [[90, 0, 1.22], [90, 60, 1.32]].forEach(([ax, ay, s]) => {
+    const o = document.createElement("div");
+    o.className = "orbit";
+    const d = R * 2 * s;
+    o.style.cssText = `width:${d}px;height:${d}px;margin:${-d / 2}px 0 0 ${-d / 2}px;transform:rotateY(${ay}deg) rotateX(${ax}deg)`;
+    globe.appendChild(o);
+  });
 }
-function turn(dir) {
-  const n = turned + dir;
-  if (n < 0 || n > leaves.length) return;
-  const moving = leaves[dir > 0 ? turned : turned - 1];
-  moving.style.zIndex = 50;                 // keep the turning page on top
-  turned = n;
-  moving.classList.toggle("flipped", dir > 0);
-  setTimeout(layoutBook, 600);
-  $("book-prev").disabled = turned === 0;
-  $("book-next").disabled = turned === leaves.length;
+let rx = -12, ry = 0, vx = 0, vy = 0.15, dragging = false, moved = 0, lastX = 0, lastY = 0;
+const rad = d => d * Math.PI / 180;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick() {
+  if (!dragging) {
+    ry += reduce ? 0 : vy; rx += vx;
+    vy += (0.15 - vy) * 0.02; vx *= 0.95;   // ease back to a gentle auto-spin
+  }
+  globe.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  // depth shading: tiles facing away get smaller, dimmer and blurrier
+  for (const t of tiles) {
+    const phi = rad(t.lon + ry), la = rad(t.lat), ax = rad(rx);
+    const z = -Math.sin(la) * Math.sin(ax) + Math.cos(la) * Math.cos(phi) * Math.cos(ax); // -1 back … 1 front
+    const f = (z + 1) / 2;
+    t.el.style.opacity = (0.18 + 0.82 * f * f).toFixed(2);
+    t.el.style.filter = `brightness(${(0.65 + 0.4 * f).toFixed(2)}) blur(${((1 - f) * 1.6).toFixed(1)}px)`;
+    t.el.style.pointerEvents = z > 0.1 ? "auto" : "none";
+  }
+  requestAnimationFrame(tick);
 }
-$("book-next").onclick = () => turn(1);
-$("book-prev").onclick = () => turn(-1);
-book.addEventListener("click", e => {
-  const insp = e.target.closest(".pg-insp");
-  if (insp) { e.stopPropagation(); return openPiece(byName(insp.dataset.piece)); }
-  if (e.target.closest("a")) return;
-  const leaf = e.target.closest(".leaf"); if (!leaf) return;
-  turn(leaf.classList.contains("flipped") ? -1 : 1);
+stage.addEventListener("pointerdown", e => {
+  dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
+  stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId);
 });
-let sx = null;
-book.addEventListener("pointerdown", e => (sx = e.clientX));
-book.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) turn(e.clientX < sx ? 1 : -1); sx = null; });
-layoutBook();
+stage.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  moved += Math.abs(dx) + Math.abs(dy);
+  ry += dx * 0.4; rx -= dy * 0.4;           // no limits: full 360° both ways
+  vy = dx * 0.4; vx = -dy * 0.4;
+  lastX = e.clientX; lastY = e.clientY;
+});
+stage.addEventListener("pointerup", e => {
+  dragging = false; stage.classList.remove("dragging");
+  if (moved < 6) {
+    const t = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList?.contains("tile"));
+    if (t) openPiece(pieces[t.dataset.i]);
+  }
+});
+stage.addEventListener("pointercancel", () => { dragging = false; stage.classList.remove("dragging"); });
+buildGlobe(); tick();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildGlobe, 200); });
 
-// ===== Collage (8 pieces, bento layout) =====
-const collageNames = ["Grand Orchid Bowl", "Golden Orchid Garden", "Swan Garden", "Echeveria & Christmas Cactus", "Lovely Garden", "Glass Globe Terrarium", "Autumn Gourd Garden", "White Orchids, Stone Bowl"];
-const tapes = ["rgba(156,181,154,.8)", "rgba(184,149,90,.55)", "rgba(123,45,59,.35)"];
-$("collage").innerHTML = collageNames.map(byName).filter(Boolean).map((p, i) => `
-  <button class="c-item" data-i="${pieces.indexOf(p)}" style="grid-area:${"abcdefgh"[i]};--r:${[-1.5, 2, -2, 1.5, -1, 2, -2, 1][i]}deg;--tr:${[-6, 4, -3, 5][i % 4]}deg;--tape:${tapes[i % 3]}">
-    <img src="images/${p.img}.jpg" alt="${p.name}" loading="lazy"><span>No.${String(i + 1).padStart(2, "0")} — ${p.name}</span></button>`).join("");
-$("collage").addEventListener("click", e => { const b = e.target.closest(".c-item"); if (b) openPiece(pieces[b.dataset.i]); });
-
-// ===== Browse list =====
+// ===== Explore categories: two per spread, popping from left and right =====
+function catBlock(c, side) {
+  const figs = c.photos.map((ph, i) => {
+    const p = byName(ph.piece);
+    return `<figure class="cut c${i + 1} ${ph.png ? "png" : ""}">
+      <img src="${ph.png || `images/${p.img}.jpg`}" alt="${p.name}">
+      <figcaption><span>${p.name} · from $${p.price}</span></figcaption></figure>`;
+  }).join("");
+  return `<article class="cat-block reveal ${side === "left" ? "from-left" : "from-right right"}" data-cat="${c.key}" tabindex="0">
+    <div class="cat-photos">${figs}</div>
+    <h3 class="cat-name">“${c.name}”</h3>
+    <p class="cat-note">${c.note}</p>
+    <button class="cat-open" data-cat="${c.key}">Explore ${count(c.key)} pieces →</button>
+  </article>`;
+}
+$("spreads").innerHTML = [0, 2].map(i =>
+  `<div class="spread">${catBlock(categories[i], "left")}${catBlock(categories[i + 1], "right")}</div>`).join("");
 $("browse-list").innerHTML = categories.map(c =>
   `<li><button data-cat="${c.key}">${c.name} <small>${count(c.key)} pieces →</small></button></li>`).join("");
-$("browse-list").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openCat(b.dataset.cat); });
+document.querySelectorAll(".cat-block, .browse-list button").forEach(b => {
+  b.addEventListener("click", () => openCat(b.dataset.cat));
+  b.addEventListener("keydown", e => { if (e.key === "Enter") openCat(b.dataset.cat); });
+});
+
+// ===== Anatomy of an arrangement (hover breakdown) =====
+// x / y = position on the photo in %. side = which side the label opens.
+// SAMPLE notes: confirm the details with Azadeh.
+const anatomy = [
+  { piece: "Grand Orchid Bowl", spots: [
+    { x: 45, y: 9, side: "right", t: "Magenta orchids", d: "Tall stems give height and a bold crown of colour." },
+    { x: 8, y: 31, side: "left", t: "Curly willow", d: "Thin branches add movement and a wild, natural line." },
+    { x: 36, y: 31, side: "left", t: "Pink orchids", d: "A softer middle layer between the bright top and white base." },
+    { x: 58, y: 46, side: "right", t: "White orchids", d: "Bright whites up front draw the eye in." },
+    { x: 30, y: 72, side: "left", t: "Moss & succulents", d: "Cover the soil for a finished, garden-like base." },
+    { x: 55, y: 88, side: "right", t: "Textured white bowl", d: "A heavy bowl keeps tall orchids steady and lets colour shine." } ] },
+  { piece: "Holiday Basket", spots: [
+    { x: 40, y: 22, side: "left", t: "Lemon cypress", d: "A living mini tree that smells fresh and lasts for months." },
+    { x: 88, y: 26, side: "left", t: "White kalanchoe", d: "Small winter blooms that brighten the green." },
+    { x: 60, y: 47, side: "right", t: "Wooden moose", d: "A playful pick that makes it feel festive." },
+    { x: 25, y: 62, side: "left", t: "Lantern & LED candle", d: "A warm, safe glow for holiday evenings." },
+    { x: 55, y: 77, side: "right", t: "Trailing pilea", d: "Spills over the edge for a soft, natural shape." },
+    { x: 30, y: 89, side: "left", t: "Wicker basket", d: "Rustic, light and easy to reuse." } ] },
+  { piece: "Lovely Garden", spots: [
+    { x: 55, y: 22, side: "right", t: "Zebra haworthia", d: "Spiky stripes create a tall focal point." },
+    { x: 23, y: 36, side: "left", t: "Flowering accents", d: "Tiny purple blooms add a pop of colour." },
+    { x: 41, y: 51, side: "left", t: "Bird bath", d: "Miniature props turn the planter into a story." },
+    { x: 74, y: 50, side: "right", t: "Gardener figurine", d: "The little character who 'tends' the garden." },
+    { x: 36, y: 72, side: "left", t: "Moss lawn", d: "A soft green ground that ties everything together." },
+    { x: 55, y: 90, side: "right", t: "Stone urn", d: "A classic carved urn, like a garden statue." } ] },
+  { piece: "Bunny Ear Cactus Garden", spots: [
+    { x: 55, y: 36, side: "right", t: "Bunny ear cacti", d: "Fuzzy pads that look soft but need almost no care." },
+    { x: 32, y: 53, side: "left", t: "Mini daisies", d: "Tiny pops of pink and white." },
+    { x: 55, y: 53, side: "right", t: "Bunny figurines", d: "A sweet touch for Easter." },
+    { x: 84, y: 52, side: "left", t: "Black gravel", d: "Makes the green stand out and helps drainage." },
+    { x: 42, y: 70, side: "left", t: "Celadon bowl", d: "Glossy pebble texture that echoes the stones." } ] }
+];
+let ana = 0;
+function renderAna(dir = 1) {
+  const a = anatomy[ana], p = byName(a.piece);
+  $("ana-stage").innerHTML = `<figure class="ana-fig ${dir < 0 ? "left" : ""}">
+    <img src="images/${p.img}.jpg" alt="${p.name}">
+    ${a.spots.map(s => `<button class="spot" style="left:${s.x}%;top:${s.y}%" data-side="${s.side}" aria-label="${s.t}">
+      <span class="dot"></span><span class="spot-label"><b>${s.t}</b>${s.d}</span></button>`).join("")}
+  </figure>`;
+  $("ana-name").textContent = p.name;
+  $("ana-dots").innerHTML = anatomy.map((_, i) => `<button class="${i === ana ? "active" : ""}" data-i="${i}" aria-label="Arrangement ${i + 1}"></button>`).join("");
+}
+$("ana-prev").onclick = () => { ana = (ana - 1 + anatomy.length) % anatomy.length; renderAna(-1); };
+$("ana-next").onclick = () => { ana = (ana + 1) % anatomy.length; renderAna(1); };
+$("ana-dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const d = +b.dataset.i > ana ? 1 : -1; ana = +b.dataset.i; renderAna(d); } });
+$("ana-stage").addEventListener("click", e => {          // tap support for phones
+  const s = e.target.closest(".spot");
+  document.querySelectorAll(".spot").forEach(x => x.classList.toggle("on", x === s && !x.classList.contains("on")));
+});
+renderAna();
 
 // ===== Full-screen category page =====
 const catpage = $("catpage"), price = $("price");
@@ -289,7 +229,6 @@ $("cp-tabs").innerHTML = categories.map(c => `<button class="cp-tab" data-tab="$
 $("cp-tabs").addEventListener("click", e => { const t = e.target.closest(".cp-tab"); if (t) { currentCat = t.dataset.tab; renderCat(); } });
 price.addEventListener("input", renderCat);
 function openCat(key) {
-  closeBk();
   currentCat = key; price.value = 270;
   catpage.classList.add("open"); catpage.setAttribute("aria-hidden", "false");
   document.body.classList.add("lock"); catpage.scrollTop = 0;
@@ -319,6 +258,24 @@ function renderCat() {
 $("cp-grid").addEventListener("click", e => { const b = e.target.closest(".piece"); if (b) openPiece(pieces[b.dataset.i]); });
 document.querySelector(".to-brief").addEventListener("click", closeCat);
 
+// ===== Seasonal (with Best Pick sticker) =====
+const seasons = [
+  { months: [10, 11, 0, 1], name: "Winter", line: "Holiday pieces and living plants that last all winter.", picks: ["Holiday Basket", "Echeveria & Christmas Cactus", "White Orchid Globe", "Lovely Amy"] },
+  { months: [2, 3, 4], name: "Spring", line: "Easter gardens, Mother's Day pieces and fresh orchids.", picks: ["Bunny Ear Cactus Garden", "Spring Hen Garden", "Berry Orchid Teacup", "Red Rose Shell"] },
+  { months: [5, 6, 7], name: "Summer", line: "Low-care succulents and cacti that love the sun.", picks: ["Barrel Cactus Garden", "Swan Garden", "Glass Globe Terrarium", "Golden Orchid Garden"] },
+  { months: [8, 9], name: "Fall", line: "Harvest colours and warm living gardens.", picks: ["Autumn Gourd Garden", "Alocasia Garden", "Grand Orchid Bowl", "Desert Dish Garden"] }
+];
+const season = seasons.find(s => s.months.includes(new Date().getMonth()));
+$("season-name").textContent = season.name;
+$("season-line").textContent = season.line;
+$("season-grid").innerHTML = season.picks.map(byName).filter(Boolean).map((p, i) => `
+  <button class="season-card" data-i="${pieces.indexOf(p)}">
+    ${i === 0 ? `<span class="sticker">Best<br>Pick</span>` : ""}
+    <img src="images/${p.img}.jpg" alt="${p.name}" loading="lazy">
+    <b>${p.name}</b><span>from $${p.price}</span>
+  </button>`).join("");
+$("season-grid").addEventListener("click", e => { const b = e.target.closest(".season-card"); if (b) openPiece(pieces[b.dataset.i]); });
+
 // ===== Piece detail =====
 const modal = $("modal");
 let current = null;
@@ -336,13 +293,9 @@ const closeModal = () => (modal.hidden = true);
 $("close").onclick = closeModal;
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if (!modal.hidden) closeModal(); else if (catpage.classList.contains("open")) closeCat(); else closeBk(); }
-  if (document.activeElement?.closest?.("#book") || e.target === document.body) {
-    if (e.key === "ArrowRight" && isInView(book)) turn(1);
-    if (e.key === "ArrowLeft" && isInView(book)) turn(-1);
-  }
+  if (e.key !== "Escape") return;
+  if (!modal.hidden) closeModal(); else if (catpage.classList.contains("open")) closeCat();
 });
-function isInView(el) { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
 
 // ===== Creative brief =====
 const form = $("brief-form");
@@ -414,4 +367,4 @@ $("m-inspo").onclick = () => {
   setTimeout(() => $("vision").scrollIntoView({ behavior: "smooth" }), 350);
 };
 
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+watch(document);
