@@ -3,105 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nilou Florist (Version 3)</title>
+<title>Nilou Florist (Second Version)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital@0;1&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style-v3.css">
 </head>
 <body>
 
 <header class="bar">
-  <a href="#top" class="bar-logo">Nilou Florist</a>
+  <a href="#top" class="bar-logo">Nilou <i>Florist</i></a>
   <nav>
-    <a href="#creations">Creations</a>
-    <a href="#categories">Categories</a>
-    <a href="#anatomy">Anatomy</a>
-    <a href="#azadeh">Meet Azadeh</a>
-    <a href="#vision" class="bar-cta">Order</a>
+    <a href="#studio">The Studio</a>
+    <a href="#about">About Her</a>
+    <a href="#bloom">In Bloom</a>
+    <a href="#work">Her Work</a>
+    <a href="#vision" class="bar-cta">Request a piece</a>
   </nav>
-  <svg class="wave" viewBox="0 0 720 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0 H720 V8 C600 8 560 62 420 60 C300 58 250 20 140 14 C80 10 40 6 0 0 Z" fill="#9cc3a0"/>
-    <path d="M60 4 C180 10 260 46 400 50 C520 54 590 18 720 14" fill="none" stroke="#2f4a3a" stroke-width="3"/>
-  </svg>
 </header>
 
-<!-- HERO -->
+<!-- 1. HERO with in-season preview -->
 <section class="hero" id="top">
   <img class="hero-img" src="images/hero.jpg" alt="A wall planter overflowing with grasses, succulents and dried blooms">
   <div class="hero-text reveal">
-    <p class="tag">Handmade in North Vancouver</p>
-    <h1>Nilou<br>Florist</h1>
-    <p class="hero-line">Always better with flowers.</p>
-    <a href="#creations" class="btn">Explore her creations ↓</a>
+    <p class="type">Handmade in North Vancouver</p>
+    <h1>Nilou <em>Florist</em></h1>
+    <p class="hero-line">Living gardens, orchids and arrangements, each one made by hand for the person it's for.</p>
+    <div class="hero-actions">
+      <a href="#studio" class="btn">Step into the studio</a>
+      <a href="#vision" class="btn btn-ghost">Request a piece</a>
+    </div>
   </div>
+  <a href="#bloom" class="season-card reveal" aria-label="See what's in season">
+    <div class="sc-head"><span class="sc-dot"></span><span class="type">In season now · <b id="sc-season">Winter</b></span></div>
+    <div class="sc-thumbs" id="sc-thumbs"></div>
+    <span class="sc-cta">Flip through the season →</span>
+  </a>
 </section>
 
-<!-- CREATIONS: 3D globe -->
-<section class="creations" id="creations">
+<!-- 2. STATEMENT: every piece is different -->
+<section class="statement">
+  <p class="type reveal">The Nilou promise</p>
+  <h2 class="reveal">No two pieces are <em>ever the same.</em></h2>
+  <p class="statement-sub reveal">Every arrangement is designed from scratch around your request: the person, the moment and the story you share. The photos you see are her past work, made to inspire yours.</p>
+</section>
+
+<!-- 3. THE STUDIO (real photo) with categories sitting on the table -->
+<section class="studio-sec" id="studio">
   <div class="sec-title reveal">
-    <p class="tag">01 — Creations</p>
-    <h2>A world of her work</h2>
-    <p class="hint">Drag in any direction to spin 360° · tap a photo to look closer</p>
+    <p class="type">Step inside her studio</p>
+    <h2>Where every piece <em>begins</em></h2>
+    <p class="hint">Move around the room, then hover over a piece on her worktable to see how it's put together</p>
   </div>
-  <div class="globe-stage reveal" id="stage">
-    <div class="globe-glow"></div>
-    <div class="globe" id="globe"></div>
-    <div class="globe-shadow"></div>
+  <div class="studio reveal" id="studio-stage">
+    <div class="scene" id="scene">
+      <img class="studio-photo" src="images/studio-base.jpg" alt="Azadeh's home flower studio with shelves of vases, a long worktable and fresh flowers">
+      <img class="sway-layer" src="images/studio-sway-orchid.png" alt="" style="left:0%;top:33.85%;width:7.22%;--s:5.5s">
+      <img class="sway-layer" src="images/studio-sway-vase.png" alt="" style="left:82.22%;top:68.58%;width:15.56%;--s:6.5s;--del:-2s">
+      <img class="sway-layer" src="images/studio-sway-roses.png" alt="" style="left:32.22%;top:82.47%;width:13.33%;--s:5s;--del:-1s">
+      <img class="balloon" src="images/studio-balloon-orange.png" alt="" style="left:41.39%;top:61.81%;width:7.28%">
+      <div class="sunbeam"></div>
+      <span class="light" style="left:20.5%;top:10.5%"></span><span class="light" style="left:48.5%;top:8%"></span><span class="light" style="left:74.5%;top:5.5%"></span>
+      <div class="studio-tint"></div>
+      <canvas class="petals" id="petals"></canvas>
+      <div id="table-items"></div>
+    </div>
+
+    <!-- breakdown (Figma frame 17/18 style) -->
+    <div class="bk" id="bk" hidden>
+      <button class="bk-close" id="bk-close" aria-label="Close">×</button>
+      <div class="bk-head"><p class="type" id="bk-kicker"></p><h3 id="bk-title"></h3></div>
+      <button class="bk-arrow prev" id="bk-prev" aria-label="Previous category">‹</button>
+      <div class="bk-fig" id="bk-fig"></div>
+      <button class="bk-arrow next" id="bk-next" aria-label="Next category">›</button>
+      <ol class="bk-list" id="bk-list"></ol>
+      <div class="bk-foot"><span class="type">✿ Every piece is one of a kind</span><div class="bk-dots" id="bk-dots"></div><button class="btn" id="bk-open">Explore pieces →</button></div>
+    </div>
   </div>
 </section>
 
-<!-- EXPLORE CATEGORIES -->
-<section class="categories" id="categories">
-  <div class="cat-head reveal">
-    <p class="tag">02 — Explore categories</p>
-    <h2>Four ways into<br><em>her garden</em></h2>
+<!-- 4. ABOUT HER (editorial, from Figma frame 21) -->
+<section class="about" id="about">
+  <div class="ab-row ab-1">
+    <figure class="ab-photo reveal from-left"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist"></figure>
+    <div class="ab-text right reveal from-right">
+      <p class="type">About her</p>
+      <h2>The Hands Behind <em>the Flowers</em></h2>
+      <p>I'm Azadeh, the florist and creative mind behind Nilou Florist. For me, floral design is more than bringing flowers and plants together. It is about exploring the possibilities within different materials, colours, textures and forms to create something distinctive. From selecting the right container to placing the smallest decorative element, I approach each arrangement with care, curiosity and attention to detail.</p>
+    </div>
   </div>
-  <div id="spreads"></div>
+  <div class="ab-row ab-2">
+    <blockquote class="reveal">"I really want to make every corner and aspect of it interesting and something special to be seen."</blockquote>
+    <div class="ab-name reveal">
+      <p class="type">Why "Nilou"?</p>
+      <p>I named my studio after my daughter, Nilou, so every piece carries a little bit of family.</p>
+      <p class="signature">Azadeh</p>
+    </div>
+  </div>
+  <div class="ab-row ab-3">
+    <div class="ab-text reveal from-left">
+      <h3>Personal details become <em>something yours.</em></h3>
+      <p>Sometimes, the inspiration for an arrangement comes from you. A cherished memory, a loved one's personality or a meaningful moment can become the starting point for something entirely personal. Through my creative interpretation, these little pieces of your story find a place within the arrangement.</p>
+    </div>
+    <div class="ab-text right reveal from-right">
+      <h3>Direction forms. <em>Individual expressions.</em></h3>
+      <p>From miniature botanical worlds to elegant orchids and lasting floral decorations, each collection offers a different expression of my creative practice. Explore the possibilities of plants, materials, containers and decorative elements, and let these creations inspire something of your own.</p>
+    </div>
+  </div>
 </section>
 
-<!-- ANATOMY: hover breakdown -->
-<section class="anatomy" id="anatomy">
+<!-- 5. GARDEN NOTEBOOK: what's in bloom -->
+<section class="bloom" id="bloom">
+  <svg class="vine left" viewBox="0 0 200 420" aria-hidden="true"><path d="M30 0 C40 80 10 140 40 210 C70 280 30 330 50 420" fill="none" stroke="#9cb59a" stroke-width="3"/><g fill="#9cb59a"><path d="M36 60 q30 -10 40 10 q-30 8 -40 -10z"/><path d="M28 120 q-30 -6 -36 14 q28 2 36 -14z"/><path d="M44 190 q32 -8 40 14 q-30 6 -40 -14z"/><path d="M50 260 q-30 -4 -38 16 q30 2 38 -16z"/><path d="M40 330 q32 -6 40 14 q-30 6 -40 -14z"/></g><g fill="#b8955a"><circle cx="78" cy="68" r="5"/><circle cx="86" cy="206" r="5"/><circle cx="82" cy="346" r="5"/></g></svg>
+  <svg class="vine right" viewBox="0 0 200 420" aria-hidden="true"><path d="M170 0 C160 90 190 150 160 220 C130 290 170 340 150 420" fill="none" stroke="#9cb59a" stroke-width="3"/><g fill="#9cb59a"><path d="M164 70 q-30 -10 -40 10 q30 8 40 -10z"/><path d="M172 140 q30 -6 36 14 q-28 2 -36 -14z"/><path d="M158 210 q-32 -8 -40 14 q30 6 40 -14z"/><path d="M150 290 q30 -4 38 16 q-30 2 -38 -16z"/></g><g fill="#7b2d3b"><circle cx="122" cy="78" r="5"/><circle cx="116" cy="222" r="5"/></g></svg>
   <div class="sec-title reveal">
-    <p class="tag">03 — Anatomy of an arrangement</p>
-    <h2>Every piece, <em>broken down</em></h2>
-    <p class="hint">Hover or tap the dots to see what Azadeh chose and why</p>
+    <p class="type">From the garden notebook</p>
+    <h2>What's in bloom this <em id="bloom-season">winter</em></h2>
+    <p class="hint">Turn the pages to meet each flower, what it means, and a piece it inspired</p>
   </div>
-  <div class="ana reveal">
-    <button class="ana-arrow" id="ana-prev" aria-label="Previous arrangement">‹</button>
-    <div class="ana-stage" id="ana-stage"></div>
-    <button class="ana-arrow" id="ana-next" aria-label="Next arrangement">›</button>
+  <div class="book-wrap reveal">
+    <button class="book-arrow" id="book-prev" aria-label="Previous page">‹</button>
+    <div class="book" id="book"></div>
+    <button class="book-arrow" id="book-next" aria-label="Next page">›</button>
   </div>
-  <div class="ana-foot reveal">
-    <p class="ana-name" id="ana-name"></p>
-    <div class="ana-dots" id="ana-dots"></div>
-  </div>
+  <p class="book-note reveal">These flowers are a starting point, never a copy. <b>Your piece will be one of a kind.</b></p>
 </section>
 
-<!-- SEASONAL -->
-<section class="seasonal" id="seasonal">
-  <div class="seasonal-head reveal">
-    <div><p class="tag">04 — Seasonal</p><h2>This season's <em>picks</em></h2></div>
-    <p><span id="season-name"></span> · <span id="season-line"></span></p>
+<!-- 6. COLLAGE -->
+<section class="collage-sec" id="work">
+  <div class="sec-title reveal">
+    <p class="type">From her studio</p>
+    <h2>A few pieces <em>she loved making</em></h2>
+    <p class="hint">Tap a piece to see what went into it</p>
   </div>
-  <div class="season-grid reveal" id="season-grid"></div>
+  <div class="collage reveal" id="collage"></div>
 </section>
 
-<!-- GET TO KNOW ME -->
-<section class="azadeh" id="azadeh">
-  <figure class="az-photo reveal from-left"><img src="images/azadeh.jpg" alt="Azadeh, founder of Nilou Florist, arranging flowers"></figure>
-  <div class="az-text reveal from-right">
-    <p class="tag">Get to know me</p>
-    <h2>Hi, I am Azadeh</h2>
-    <blockquote>"When I'm making flowers, I go into a different world."</blockquote>
-    <p>I named my studio after my daughter, Nilou, so every piece carries a little bit of family.</p>
-    <p>I run everything myself, from our first conversation to the final delivery. I listen to who the gift is for, choose each bloom by hand, and build something that has never been made before.</p>
-  </div>
-</section>
-
-<!-- TRUST MY VISION: brief -->
+<!-- 7. ORDER: creative brief -->
 <section class="vision" id="vision">
   <div class="vision-side reveal">
-    <p class="tag">Trust my vision</p>
+    <p class="type">Trust my vision</p>
     <h2>Tell me about them.<br><em>I'll take care of the design.</em></h2>
     <ol class="vision-steps">
       <li><b>01</b> Share the occasion, budget and a little about them.</li>
@@ -203,15 +243,17 @@
   </div>
 </section>
 
-<!-- BROWSE LIST -->
-<section class="browse">
-  <h2 class="reveal">Browse</h2>
+<!-- 8. BROWSE -->
+<section class="browse" id="browse">
+  <p class="type reveal">Browse the collection</p>
+  <h2 class="reveal">Find your <em>favourite</em></h2>
   <ul class="browse-list reveal" id="browse-list"></ul>
 </section>
 
 <footer>
-  <p><b>Nilou Florist</b> · Handmade in North Vancouver, BC · <a href="https://www.instagram.com/nilouflorist/" target="_blank" rel="noopener">@nilouflorist</a></p>
-  <p class="small">IAT 333 Group 5 · Student concept prototype · Version 3</p>
+  <p class="foot-logo">Nilou <i>Florist</i></p>
+  <p>Always better with flowers · Handmade in North Vancouver, BC · <a href="https://www.instagram.com/nilouflorist/" target="_blank" rel="noopener">@nilouflorist</a></p>
+  <p class="small">IAT 333 Group 5 · Student concept prototype · Second version</p>
 </footer>
 
 <!-- FULL-SCREEN CATEGORY PAGE -->
@@ -240,12 +282,13 @@
     <button class="close" id="close" aria-label="Close">×</button>
     <img id="m-img" alt="">
     <div class="modal-info">
-      <p class="tag" id="m-cat"></p>
+      <p class="type" id="m-cat"></p>
       <h3 id="m-name"></h3>
       <p class="price" id="m-price"></p>
       <p id="m-desc"></p>
       <p class="small-label">What went into it</p>
       <ul class="m-list" id="m-list"></ul>
+      <p class="m-note">Shown as inspiration. Every piece is made just for you, with the freshest blooms of the season.</p>
       <button class="btn" id="m-inspo">Use as inspiration</button>
     </div>
   </div>
