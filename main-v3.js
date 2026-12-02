@@ -147,7 +147,8 @@ function openBk(i) {
     const ar = fimg.naturalWidth / fimg.naturalHeight || 1;
     fig.style.height = Math.min(stage.clientHeight * 0.66, (stage.clientWidth * 0.42) / ar) + "px"; };
   fimg.complete ? fit() : fimg.addEventListener("load", fit, { once: true });
-  // re-trigger the entrance animation fig.style.animation = "none"; void fig.offsetWidth; fig.style.animation = "";
+  // re-trigger the entrance animation
+  fig.style.animation = "none"; void fig.offsetWidth; fig.style.animation = "";
   $("bk-list").innerHTML = c.parts.map(s => `<li><span><b>${s.t}</b>${s.d}</span></li>`).join("");
   $("bk-dots").innerHTML = categories.map((_, k) => `<button class="${k === bkIdx ? "active" : ""}" data-k="${k}" aria-label="${categories[k].name}"></button>`).join("");
   $("bk-open").textContent = `Explore ${count(c.key)} ${c.name.toLowerCase()} pieces →`;
